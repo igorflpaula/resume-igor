@@ -1,31 +1,27 @@
-% GitHub Repo and Documentation: https://github.com/celiobjunior/resume-template
-% Copyright © 2025 Celio B Junior. All rights reserved.
-% 
-% Licensed under the Apache License, Version 2.0 (the "License");
-% you may not use this file except in compliance with the License.
-% You may obtain a copy of the License at
-%
-%     http://www.apache.org/licenses/LICENSE-2.0
-%
-% This template follows best practices from README.md
+% Template: https://github.com/devcelio/resume-template (Apache License 2.0)
 \documentclass[a4paper,10pt]{article}
 
-% --- PACKAGES ---
+% --- PACOTES ---
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[brazil]{babel} % Alterado para Português do Brasil
+\usepackage[portuguese]{babel}
 \usepackage{geometry}
 \usepackage{parskip}
-\usepackage{hyperref}
-\usepackage{xurl}
+\usepackage{microtype}
+\usepackage{enumitem}
 \usepackage{titlesec}
-\usepackage{textcomp}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{xurl}
 
-% --- CONFIGURATIONS ---
-\geometry{top=1.0cm, bottom=1.0cm, left=1.0cm, right=1.0cm}
+% --- CONFIGURAÇÃO ---
+\geometry{top=1.0cm, bottom=1.0cm, left=1.4cm, right=1.4cm}
+\setcounter{secnumdepth}{0}
+\setlist[itemize]{leftmargin=0.75em, itemsep=0.1em, topsep=0.2em, parsep=0em, partopsep=0em}
 \pagestyle{empty}
 
-% PDF metadata - customize with your information
 \hypersetup{
     pdftitle={CV Igor de Paula},
     pdfauthor={Igor de Paula},
@@ -33,86 +29,93 @@
     linkcolor=black,
     urlcolor=black,
     citecolor=black,
-    bookmarksdepth=1 
+    bookmarksdepth=2
 }
 
-\setcounter{secnumdepth}{0}
+\titleformat{\section}{\Large\bfseries}{}{0em}{}[\titlerule\vspace{0.3ex}]
+\titlespacing*{\section}{0pt}{0.6em}{0.3em}
 
-\titleformat{\section}
-  {\Large\bfseries}
-  {}
-  {0em}
-  {}
-  [\titlerule\vspace{0.5ex}]
+\newcounter{cventry}
+\newcommand{\cventry}[4]{%
+    \refstepcounter{cventry}%
+    \phantomsection%
+    \pdfbookmark[2]{#1}{cventry-\thecventry}%
+    \noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}X@{}}
+    \textbf{#1} & #2 \\
+    \textit{#3} & \textit{#4} \\
+    \end{tabularx}
+}
 
-% --- BEGIN DOCUMENT ---
+\newcommand{\cvrole}[2]{%
+    \noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}X@{}}
+    \textit{#1} & \textit{#2} \\
+    \end{tabularx}
+}
+
 \begin{document}
 
-% --- HEADER SECTION ---
+% --- CABEÇALHO ---
 \begin{center}
     {\LARGE \textbf{Igor Francisco Lima de Paula}} \\ [0.1cm]
-    Poços de Caldas, Brasil {\textbullet}
-    Email: \href{mailto:igorfldepaula@gmail.com}{igorfldepaula@gmail.com} {\textbullet}
-    \href{https://www.linkedin.com/in/igor-fl-de-paula}{linkedin.com/in/igor-fl-de-paula} {\textbullet}
+    Poços de Caldas, MG, Brasil
+    {\textbullet} +55 (35) 99840-3332
+    {\textbullet}
+    \href{mailto:igorfldepaula@gmail.com}{igorfldepaula@gmail.com}
+    \\
+    \href{https://www.linkedin.com/in/igor-fl-de-paula}{linkedin.com/in/igor-fl-de-paula}
+    {\textbullet}
     \href{https://github.com/igorflpaula}{github.com/igorflpaula}
+    {\textbullet}
+    \href{https://igorflpaula.github.io/portfolio-igor-depaula/}{igorflpaula.github.io/portfolio-igor-depaula}
 \end{center}
 
-% --- SECTIONS ---    
-\section{Experiência Profissional}
-    \subsection*{\texorpdfstring{
-        \textbf{Leveduca} \hfill Poços de Caldas, Brasil
-        }{
-            Leveduca -- Poços de Caldas, Brasil
-        }}
-    \textit{Desenvolvedor de Software Pleno \hfill Fev 2024 - Presente}
-        \begin{itemize} 
-            \item Desenvolvi features-chave do produto (Gamificação, OKRs, Sistema de Feedbacks) que agregaram valor e impulsionaram as vendas.
-            \item Otimizei processos do backend, reduzindo significativamente o tempo de execução de tarefas críticas.
-            \item Contribuí no desenvolvimento frontend com Vue.js, implementando interfaces de usuário dinâmicas e responsivas.
-            \item Gerenciei integrações com APIs RESTful externas e sistemas de negócio críticos, incluindo plataformas de CRM.
-        \end{itemize}
-    \textit{Desenvolvedor de Software Júnior \hfill Jul 2023 - Jan 2024}
-        \begin{itemize} 
-            \item Reestruturei o sistema de administração interno da empresa, melhorando significativamente a usabilidade e a eficiência da equipe.
-            \item Criei features de backend com PHP e Laravel e contribuí em tarefas de frontend com HTML, CSS e Vue.js.
-        \end{itemize}
-    \textit{Assistente de TI \hfill Dez 2022 - Jun 2023}
-        \begin{itemize} 
-            \item Reduzi o volume de chamados de suporte ao analisar proativamente incidentes recorrentes para identificar e resolver suas causas raiz.
-            \item Integrei APIs externas com sistemas proprietários para automatizar processos e expandir a funcionalidade da plataforma.
-        \end{itemize}
-        
-\section{Formação Acadêmica}
-    \subsection*{\texorpdfstring{
-        \textbf{Rocketseat} \hfill Remoto
-        }{
-        Rocketseat -- Remoto 
-        }}
-    \textit{MBA em Full Stack \hfill Out 2024 - Out 2025}
-    \subsection*{\texorpdfstring{
-        \textbf{IFSULDEMINAS} \hfill Poços de Caldas, Brasil
-        }{
-        IFSULDEMINAS -- Poços de Caldas, Brasil
-        }}
-    \textit{Bacharelado em Engenharia de Computação \hfill Jan 2017 - Dez 2023}
+\section{Resumo}
+Engenheiro de Software com mais de 4 anos de experiência em PHP/Laravel, Vue.js, Python e AWS, desenvolvendo uma plataforma SaaS B2B de educação corporativa com 174 mil usuários e mais de 400 plataformas ativas. Criei do zero produtos com IA generativa (OpenAI, FastAPI) e um motor de gamificação com 1,5 milhão de pontuações.
 
-\section{Atividades de Liderança} 
-    \subsection*{\texorpdfstring{
-        \textbf{Centro Acadêmico Thomas Adam} \hfill Poços de Caldas, Brasil
-        }{
-        Centro Acadêmico Thomas Adam -- Poços de Caldas, Brasil
-        }}
-    \textit{Presidente \hfill Nov 2021 - Out 2022}
+\section{Experiência}
+    \cventry{Leveduca}{Poços de Caldas, Brasil}{Desenvolvedor de Software Pleno}{Fev 2024 - Atual}
         \begin{itemize}
-            \item Defendi os direitos dos estudantes, implementando com sucesso um programa de meio-passe e uma linha de transporte exclusiva.
-            \item Coordenei o Torneio de E-Sports do Instituto Federal (TEIF) para promover a integração da comunidade e o trabalho em equipe.
-            \item Atuei como o principal mediador na resolução de conflitos entre os estudantes e a direção da instituição.
+            \item Projetei o motor de gamificação (rankings, missões automáticas, XP e níveis) e a loja virtual LevStore em Laravel e MySQL, usados por 29 mil alunos em mais de 200 plataformas (1,5 milhão de pontuações e 245 mil missões).
+            \item Desenvolvi um pipeline de importação de PDFs com IA: jobs assíncronos em Laravel acionam um microsserviço FastAPI/GPT-4o que gera questões em rascunho para revisão, substituindo o cadastro manual.
+            \item Criei do zero a API do LevGenius (Laravel 12), em que o aluno gera cursos com IA a partir de um tema ou PDF, com processamento assíncrono, cota mensal e rastreio de tokens.
+            \item Entreguei de ponta a ponta a Jornada ENEM (diagnóstico, trilha adaptativa e simulado): API, telas em Vue 3 e mais de 2.700 questões importadas para o S3 e classificadas por matéria com GPT-4o-mini.
+            \item Tirei do caminho crítico uma tabela legada de 18 milhões de registros, movendo logs de alta frequência para o DynamoDB, e otimizei a API com cache Redis, fim de consultas N+1 e relatórios na réplica do MySQL.
+            \item Integrei o login SVA aos ERPs de provedores, criando a plataforma do cliente automaticamente, e implementei validade e recertificação, hoje em 12 mil certificados.
         \end{itemize}
+    \cvrole{Desenvolvedor de Software Júnior}{Jul 2023 - Jan 2024}
+        \begin{itemize}
+            \item Implementei controle de acesso por papéis e por plataforma (spatie/laravel-permission) em cerca de 12 Policies.
+            \item Migrei os envios de e-mail para o microsserviço Mensageiro e desenvolvi a emissão de certificados em massa.
+        \end{itemize}
+    \cvrole{Assistente de TI}{Dez 2022 - Jun 2023}
+        \begin{itemize}
+            \item Integrei APIs externas a sistemas internos e reduzi chamados atacando a causa raiz de incidentes recorrentes.
+        \end{itemize}
+
+    \cventry{Female A (Freelance)}{Remoto}{Desenvolvedor Full Stack}{Out 2026 - Atual}
+        \begin{itemize}
+            \item Desenvolvi sozinho, do protótipo à produção, o e-commerce da marca (\href{https://femalea.com.br}{femalea.com.br}) em Laravel 13, Inertia e Vue 3, hospedado na AWS Lightsail.
+            \item Integrei pagamentos pelo Mercado Pago (Pix e cartão com 3DS, idempotência e webhook validado por HMAC) e frete pelo Melhor Envio via OAuth, cobrindo os fluxos com 22 classes de testes de integração.
+        \end{itemize}
+
+\section{Formação}
+    \cventry{Rocketseat}{Remoto}{MBA em Full Stack}{Out 2024 - Out 2025}
+    \cventry{IFSULDEMINAS}{Poços de Caldas, Brasil}{Bacharelado em Engenharia de Computação}{Jan 2017 - Dez 2023}
+
+\section{Projetos}
+    \begin{itemize}
+        \item \textbf{SouOq?} -- Jogo multiplayer em tempo real (NestJS, Socket.io, Redis, Vue 3, Docker), com estado das salas no Redis e controle de concorrência otimista, 38 eventos WebSocket, modo sala de aula e i18n PT/EN.
+    \end{itemize}
+
+\section{Idiomas}
+    Português (nativo) {\textbullet} Inglês (B2) {\textbullet} Espanhol (A1)
 
 \section{Competências}
     \begin{itemize}
-        \item \textbf{Técnicas:} PHP, Laravel, JavaScript, TypeScript, NodeJS, VueJS, MySQL, Git, Scrum, Agile
-        \item \textbf{Idiomas:} Português (Nativo), Inglês (B1), Espanhol (A1)
+        \item \textbf{Linguagens:} PHP, Python, TypeScript, JavaScript, SQL
+        \item \textbf{Backend e Frontend:} Laravel, FastAPI, NestJS, APIs REST, filas e jobs, PHPUnit/Pest, Vue 3, Inertia, Tailwind
+        \item \textbf{Dados, Cloud e IA:} MySQL, Redis, DynamoDB, AWS (S3, Elastic Beanstalk, ECR, Lightsail), Docker, CI/CD, OpenAI API
+        \item \textbf{Comportamentais:} autonomia de ponta a ponta, colaboração com produto e DevOps, documentação técnica
     \end{itemize}
 
 \end{document}
